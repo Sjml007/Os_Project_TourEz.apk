@@ -35,7 +35,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   // handle get started button pressed
   void _handleGetStarted() {
-    final AuthController authController = AuthController();
+    // ⭐️ FIX: Use Get.find() to get the existing controller instance
+    final AuthController authController = Get.find<AuthController>();
     authController.setFirstTimeDone();
     Get.off(() => SigninScreen());
   }
@@ -75,7 +76,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                   const SizedBox(height: 16),
                   Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 32),
+                    padding: const EdgeInsets.symmetric(horizontal: 32),
                     child: Text(
                       item.description,
                       style: AppTextStyle.withColor(
