@@ -4,25 +4,30 @@ import 'package:flutter/material.dart';
 
 class ThemeController extends GetxController {
   final _box = GetStorage();
-
   final _key = 'isDarkMode';
-  ThemeMode get theme => _loadTheme() ? ThemeMode.dark : ThemeMode.light;
 
-  bool get isDarkMode => _loadTheme();
+  late final RxBool _isDarkMode;
 
-  bool _loadTheme() {
-    return _box.read(_key) ?? false;
+  @override
+  void onInit() {
+    super.onInit();
+
+    // ⭐️ --- THIS IS THE FIX --- ⭐️
+    // We must explicitly cast the read value to a bool
+    // before calling .obs on it.
+    _isDarkMode = (_box.read<bool>(_key) ?? false).obs;
   }
+
+  ThemeMode get theme => _isDarkMode.value ? ThemeMode.dark : ThemeMode.light;
+  bool get isDarkMode => _isDarkMode.value;
 
   void saveTheme(bool isDarkMode) {
     _box.write(_key, isDarkMode);
   }
 
   void toggleTheme() {
-    Future.delayed(const Duration(milliseconds: 50), () {
-      Get.changeThemeMode(_loadTheme() ? ThemeMode.light : ThemeMode.dark);
-      saveTheme(!_loadTheme());
-      update();
-    });
+    _isDarkMode.value = !_isDarkMode.value;
+    Get.changeThemeMode(_isDarkMode.value ? ThemeMode.dark : ThemeMode.light);
+    saveTheme(_isDarkMode.value);
   }
 }

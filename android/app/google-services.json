@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1041247857913",
+    "project_id": "os-projecct",
+    "storage_bucket": "os-projecct.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1041247857913:android:7e769a3223836c39d84628",
+        "android_client_info": {
+          "package_name": "com.example.mohan"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCIgUGPfzJ2mo_S33aOCMJn-br0k3hQ11U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

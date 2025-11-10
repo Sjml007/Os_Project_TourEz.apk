@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:mohan/controllers/auth_controller.dart';
+import 'package:mohan/controllers/language_controller.dart'; // ⭐️ 1. IMPORT
+import 'package:mohan/controllers/localization_service.dart'; // ⭐️ 2. IMPORT
 import 'package:mohan/controllers/theme_controller.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:mohan/utils/app_themes.dart';
@@ -19,13 +21,13 @@ void main() async {
   await GetStorage.init();
   Get.put(ThemeController());
   Get.put(AuthController());
+  Get.put(LanguageController()); // ⭐️ 3. INITIALIZE LANGUAGE CONTROLLER
   runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     final ThemeController themeController = Get.find<ThemeController>();
@@ -36,6 +38,12 @@ class MyApp extends StatelessWidget {
       darkTheme: AppThemes.dark,
       themeMode: themeController.theme,
       defaultTransition: Transition.fade,
+
+      // ⭐️ 4. ADD LOCALIZATION SETTINGS
+      translations: LocalizationService(), // Your translations
+      locale: LocalizationService.locale, // Default language
+      fallbackLocale: LocalizationService.fallbackLocale, // Fallback language
+
       home: SplashScreen(),
     );
   }

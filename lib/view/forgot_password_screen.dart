@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:mohan/controllers/auth_controller.dart'; // ⭐️ Import controller
+import 'package:mohan/controllers/auth_controller.dart';
 import 'package:mohan/utils/app_teststyle.dart';
 import 'package:mohan/view/widgets/custom_textfield.dart';
 
-// ⭐️ FIX: Converted to StatefulWidget
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
 
@@ -13,21 +12,17 @@ class ForgotPasswordScreen extends StatefulWidget {
 }
 
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
-  // ⭐️ FIX: Add Form key
+  // ⭐️ This is the correct State class
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final TextEditingController _emailController = TextEditingController();
-
-  // ⭐️ FIX: State variable to track button state
   bool _isButtonEnabled = false;
 
-  // ⭐️ FIX: Add listeners in initState
   @override
   void initState() {
     super.initState();
     _emailController.addListener(_updateButtonState);
   }
 
-  // ⭐️ FIX: Remove listeners in dispose
   @override
   void dispose() {
     _emailController.removeListener(_updateButtonState);
@@ -35,26 +30,20 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     super.dispose();
   }
 
-  // ⭐️ FIX: Method to update button state
   void _updateButtonState() {
     setState(() {
-      // Button is enabled only if text is not empty AND is a valid email
       _isButtonEnabled =
           _emailController.text.isNotEmpty &&
           GetUtils.isEmail(_emailController.text);
     });
   }
 
-  // ⭐️ FIX: Add handler for reset password
   void _handleResetPassword() {
     if (_formKey.currentState!.validate()) {
       final authController = Get.find<AuthController>();
       final email = _emailController.text.trim();
 
-      // Call the controller
-      authController.resetPassword(email);
-
-      // Show the success dialog
+      authController.resetPassword(email); // 👈 THIS SENDS THE EMAIL
       showSuccessDialog();
     }
   }
@@ -66,44 +55,26 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
-          // ⭐️ FIX: Add Form widget
           child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 IconButton(
-                  onPressed: () {
-                    Get.back();
-                  },
+                  onPressed: () => Get.back(),
                   icon: const Icon(Icons.arrow_back),
                   color: isDark ? Colors.white : Colors.black,
                 ),
-
                 const SizedBox(height: 20),
-
-                // reset password
-                Text(
-                  'Reset Password',
-                  style: AppTextStyle.withColor(
-                    AppTextStyle.h1,
-                    Theme.of(context).textTheme.bodyLarge!.color!,
-                  ),
-                ),
-
+                Text('Reset Password', style: AppTextStyle.h1),
                 const SizedBox(height: 8),
-
                 Text(
                   'Enter your email to reset your password',
-                  style: AppTextStyle.withColor(
-                    AppTextStyle.bodyLarge,
-                    isDark ? Colors.grey[400]! : Colors.grey[600]!,
-                  ),
+                  style: AppTextStyle.bodyLarge,
                 ),
-
                 const SizedBox(height: 24),
 
-                // email textfield
+                // 👇 THIS SCREEN NEEDS THE EMAIL FIELD 👇
                 CustomTextField(
                   label: 'Email',
                   prefixIcon: Icons.email_outlined,
@@ -119,17 +90,12 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     return null;
                   },
                 ),
-
                 const SizedBox(height: 16),
-
-                //send reset Link
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
-                    // ⭐️ FIX: Use state variable for onPressed
                     onPressed: _isButtonEnabled ? _handleResetPassword : null,
                     style: ElevatedButton.styleFrom(
-                      // ⭐️ FIX: Use state variable for color
                       backgroundColor: _isButtonEnabled
                           ? Theme.of(context).colorScheme.primary
                           : Colors.grey,
@@ -155,7 +121,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     );
   }
 
-  //show success dialog
   void showSuccessDialog() {
     Get.dialog(
       AlertDialog(
