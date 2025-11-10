@@ -21,11 +21,10 @@ class CommunityScreen extends StatelessWidget {
             tabs: const [
               Tab(text: 'CHATS'),
               Tab(text: 'STATUS'),
-              Tab(text: 'CALLS'),
             ],
           ),
         ),
-        body: const TabBarView(children: [ChatsTab(), StatusTab(), CallsTab()]),
+        body: const TabBarView(children: [ChatsTab(), StatusTab()]),
         floatingActionButton: FloatingActionButton(
           onPressed: () {},
           backgroundColor: primaryColor,
@@ -150,46 +149,6 @@ class StatusTab extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-// --- CALLS TAB ---
-class CallsTab extends StatelessWidget {
-  const CallsTab({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView.builder(
-      itemCount: 5, // Mock data
-      itemBuilder: (context, index) {
-        bool isMissedCall = index % 3 == 0;
-        return ListTile(
-          leading: const CircleAvatar(
-            radius: 25,
-            backgroundImage: NetworkImage(
-              'https://placehold.co/100x100/E0E0E0/B0B0B0?text=User',
-            ),
-          ),
-          title: Text(
-            'Call User ${index + 1}',
-            style: AppTextStyle.withColor(
-              AppTextStyle.bodyLarge,
-              isMissedCall
-                  ? Colors.red
-                  : Theme.of(context).textTheme.bodyLarge!.color!,
-            ),
-          ),
-          subtitle: Text(
-            'Today, 11:4$index AM',
-            style: AppTextStyle.bodyMedium,
-          ),
-          trailing: Icon(
-            index % 2 == 0 ? Icons.videocam : Icons.call,
-            color: Theme.of(context).primaryColor,
-          ),
-        );
-      },
     );
   }
 }
