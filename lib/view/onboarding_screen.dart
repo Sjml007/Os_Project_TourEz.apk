@@ -35,7 +35,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   // handle get started button pressed
   void _handleGetStarted() {
-    // ⭐️ FIX: Use Get.find() to get the existing controller instance
     final AuthController authController = Get.find<AuthController>();
     authController.setFirstTimeDone();
     Get.off(() => SigninScreen());

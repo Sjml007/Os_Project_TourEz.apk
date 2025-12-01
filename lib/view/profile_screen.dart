@@ -21,12 +21,9 @@ class ProfileScreen extends StatelessWidget {
     final primaryColor = Theme.of(context).primaryColor;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    // ⭐️ --- THIS IS THE FIX --- ⭐️
-    // Get email using the new public getter
     final String userEmail = authController.isLoggedIn
         ? (authController.currentUser?.email ?? 'No Email')
         : 'No Email';
-    // ⭐️ --- END OF FIX --- ⭐️
 
     return Scaffold(
       appBar: AppBar(title: Text('My Profile', style: AppTextStyle.h2)),

@@ -1,5 +1,3 @@
-// lib/view/reset_password_form_screen.dart
-// THIS IS THE *SECOND* SCREEN
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mohan/controllers/auth_controller.dart';
@@ -51,7 +49,7 @@ class _ResetPasswordFormScreenState extends State<ResetPasswordFormScreen> {
       final newPassword = _passwordController.text;
       authController.updatePassword(
         newPassword,
-      ); // 👈 THIS UPDATES THE PASSWORD
+      );
     }
   }
 
@@ -75,7 +73,6 @@ class _ResetPasswordFormScreenState extends State<ResetPasswordFormScreen> {
                 ),
                 const SizedBox(height: 40),
 
-                // 👇 THIS SCREEN ASKS FOR THE NEW PASSWORD 👇
                 CustomTextField(
                   label: 'New Password',
                   prefixIcon: Icons.lock_outline,

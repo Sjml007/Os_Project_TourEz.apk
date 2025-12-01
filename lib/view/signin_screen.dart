@@ -19,8 +19,8 @@ class _SigninScreenState extends State<SigninScreen> {
   final TextEditingController _passwordController = TextEditingController();
 
   bool _isButtonEnabled = false;
-  bool _isPressed = false; // For email/password button animation
-  bool _isGooglePressed = false; // ⭐️ NEW: For Google button animation
+  bool _isPressed = false;
+  bool _isGooglePressed = false;
 
   @override
   void initState() {
@@ -195,27 +195,25 @@ class _SigninScreenState extends State<SigninScreen> {
                 // ⭐️ START: NEW GOOGLE CIRCLE BUTTON
                 Center(
                   child: AnimatedScale(
-                    scale: _isGooglePressed
-                        ? 0.9
-                        : 1.0, // Slightly more pronounced scale for small button
+                    scale: _isGooglePressed ? 0.9 : 1.0,
                     duration: const Duration(milliseconds: 150),
                     child: GestureDetector(
                       onTapDown: (_) => setState(() => _isGooglePressed = true),
                       onTapUp: (_) {
                         setState(() => _isGooglePressed = false);
-                        _handleGoogleSignIn(); // Trigger login on tap up
+                        _handleGoogleSignIn();
                       },
                       onTapCancel: () =>
                           setState(() => _isGooglePressed = false),
                       child: CircleAvatar(
-                        radius: 28, // Adjust size as needed
+                        radius: 28,
                         backgroundColor: isDark
                             ? Colors.grey[800]
                             : Colors.white,
                         child: ClipOval(
                           child: Image.asset(
-                            'assets/images/google_logo.png', // Ensure this path is correct
-                            width: 32, // Adjust logo size within the circle
+                            'assets/images/google_logo.png',
+                            width: 32,
                             height: 32,
                             fit: BoxFit.contain,
                           ),
@@ -225,7 +223,6 @@ class _SigninScreenState extends State<SigninScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                // ⭐️ END: NEW GOOGLE CIRCLE BUTTON
 
                 // Sign Up Row
                 Row(

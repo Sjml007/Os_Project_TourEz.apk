@@ -22,12 +22,9 @@ class _SplashScreenState extends State<SplashScreen> {
     _navigateAfterSplash();
   }
 
-  /// 🔹 Handles navigation logic after splash delay
   Future<void> _navigateAfterSplash() async {
-    // Wait for splash animation
     await Future.delayed(const Duration(milliseconds: 2500));
 
-    // Wait a bit to ensure GetStorage + Supabase state are ready
     await Future.delayed(const Duration(milliseconds: 200));
 
     final bool firstTime = authController.isFirstTime;
@@ -146,7 +143,6 @@ class _SplashScreenState extends State<SplashScreen> {
     );
   }
 
-  /// 🔹 Helper widget for fade + translate animation
   Widget _fadeIn({required Widget child, int delay = 0}) {
     return TweenAnimationBuilder(
       tween: Tween(begin: 0.0, end: 1.0),
@@ -164,7 +160,6 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 }
 
-/// 🔹 Background grid pattern painter
 class GridPattern extends StatelessWidget {
   final Color color;
   const GridPattern({super.key, required this.color});

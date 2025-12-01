@@ -22,8 +22,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
       TextEditingController();
 
   bool _isButtonEnabled = false;
-  bool _isPressed = false; // For email/password button animation
-  bool _isGooglePressed = false; // ⭐️ NEW: For Google button animation
+  bool _isPressed = false;
+  bool _isGooglePressed = false;
 
   @override
   void initState() {
@@ -74,12 +74,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
     }
   }
 
-  // ⭐️ START: NEW HANDLER FOR GOOGLE SIGN IN
   void _handleGoogleSignIn() {
     final AuthController authController = Get.find<AuthController>();
     authController.signInWithGoogle();
   }
-  // ⭐️ END: NEW HANDLER
 
   @override
   Widget build(BuildContext context) {
@@ -296,7 +294,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                // ⭐️ END: NEW GOOGLE CIRCLE BUTTON
 
                 // Sign In Text Button
                 Row(
