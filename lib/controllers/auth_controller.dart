@@ -6,7 +6,6 @@ import 'package:mohan/view/main_screen.dart';
 import 'package:mohan/view/signin_screen.dart';
 import 'package:mohan/view/reset_password_form_screen.dart';
 
-//testt
 class AuthController extends GetxController {
   final _storage = GetStorage();
   final SupabaseClient _supabase = Supabase.instance.client;
