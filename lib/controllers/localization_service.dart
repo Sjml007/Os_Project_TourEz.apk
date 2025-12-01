@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 class LocalizationService extends Translations {
   // Default locale
   static const locale = Locale('en', 'US');
